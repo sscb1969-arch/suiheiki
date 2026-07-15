@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+let socket = new WebSocket("ws://PCのIP:8080");
+
+window.addEventListener("deviceorientation", (event) => {
+    let x = event.beta;   // 前後の傾き
+    let y = event.gamma;  // 左右の傾き
+    socket.send(`${x},${y}`);
+});
+</script>
+傾き送信中...
+</body>
+</html>
+
